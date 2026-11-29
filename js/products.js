@@ -208,7 +208,7 @@ const PRODUCTS = [
     specs: {
       cpu: "Intel Core i3-1215U",
       gpu: "Intel UHD Graphics",
-      ram: "4GB DDR4",
+      ram: "8GB DDR4",
       storage: "256GB M.2 PCIe NVMe SSD",
       screenSize: '15.6" FHD WVA (1920×1080)',
       refreshRate: "60Hz / 120Hz (بحسب الفئة)",
