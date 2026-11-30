@@ -457,6 +457,7 @@
         ]),
         h("span", { class: `status ${inStock ? "status-ok" : "status-out"}` }, inStock ? "متوفر في الصالة" : "غير متوفر حاليًا"),
       ]),
+      h("p", { class: "gift-promo", role: "note" }, "عند شراء أي لابتوب ستحصل على هدايا قيّمة 🎁"),
     ]);
 
     if (p.variants?.length > 1) {
