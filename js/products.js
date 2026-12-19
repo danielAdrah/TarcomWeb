@@ -1,24 +1,40 @@
 /* ==========================================================================
-   Tarcom Showroom — قاعدة بيانات المنتجات
+   Tarcom Showroom — Product Database
    --------------------------------------------------------------------------
-   لإضافة جهاز جديد: انسخ أحد الكائنات أدناه وعدّل قيمه ثم الصقه في المصفوفة.
-   - image  : صورة رئيسية (اختياري). المسار مثال: "assets/laptops/asus-g16.jpg"
-   - images : مصفوفة صور متعددة (اختياري) — تظهر كمعرض مصغّر في صفحة التفاصيل
-   - inStock: true / false  (التوفر)
-   - used   : true (اختياري) — لإظهار وسم "مستعمل" على بطاقة الجهاز
-   - specs  : المفاتيح الأساسية مطلوبة للبطاقة، والباقي اختياري.
-              أي مواصفة قيمتها فارغة أو غير موجودة لن تظهر.
-   - variants (اختياري): تهيئات مختلفة لنفس الجهاز [{ label, price, specs:{...} }]
-   ========================================================================== */
+   To add a new product: Copy one of the objects below, edit its values,
+   and paste it into the array.
+   category : Sets the category of the item. ex: Laptop | Accessory | other
 
+   - image  : Main product image (optional).
+              Example: "assets/laptops/asus-g16.jpg"
+   - images : Array of multiple images (optional).
+              Displayed as a thumbnail gallery on the product details page.
+   - inStock: true / false (Product availability).
+   - used   : true (optional) — Displays a "Used" badge on the product card.
+   - specs  : Product specifications. Essential keys are required for the
+              product card; all other fields are optional.
+              Empty or missing specifications will not be displayed.
+   - variants (optional): Different configurations of the same product.
+                          Format: [{ label, price, specs:{...} }]
+
+   Category and Filter Features:
+   - The store supports four product categories: Laptops, Accessories,
+     Monitors, and Computer Components.
+   - Available brands are displayed dynamically based on the selected category.
+   - Selecting a new category automatically resets the brand filter.
+   - Existing products without a specified category are treated as laptops
+     by default.
+   - Search works together with category and brand filters to refine results.
+   ========================================================================== */
 const PRODUCTS = [
 
    {
     id: "hp-victus-15-fa2020nx",
     brand: "HP",
+    category: "laptops",
     model: "Victus 15-fa2020nx",
     price: 1220,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/victus.png",
     description:'وحش أداء حقيقي مصمم للمحترفين وعشاق الألعاب الثقيلة؛ يتألق بمعالج Core i7-13620H القوي، وكرت الشاشة الأحدث NVIDIA RTX 5050 بسعة 8GB ',
     specs: {
@@ -53,9 +69,10 @@ const PRODUCTS = [
   {
     id: "asus-tuf-gaming-f16-fx607v",
     brand: "ASUS",
+    category: "laptops",
     model: "TUF Gaming F16 (FX607V)",
     price: 1025,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/f16.png",
     description:
       "لابتوب ألعاب متين بشاشة 16 بوصة 144Hz ومعالج Core 5 210H، مناسب للألعاب والتصميم الهندسي مع تبريد Arc Flow.",
@@ -91,9 +108,10 @@ const PRODUCTS = [
    {
     id: "hp-victus-15-fa2013dx",
     brand: "HP",
+    category: "laptops",
     model: "Victus 15-fa2013dx",
     price: 875,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/victus2.png",
     description:
       "لابتوب ألعاب وتصميم هندسي بمعالج Core i5 من الجيل الثالث عشر وكرت RTX 3050 وشاشة 144Hz، مع تبريد OMEN Tempest.",
@@ -128,9 +146,10 @@ const PRODUCTS = [
   {
     id: "hp-laptop-15-fd0362nia",
     brand: "HP",
+    category: "laptops",
     model: "Laptop 15-fd0362nia",
     price: 700,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/hp.png",
     description:
       "لابتوب خفيف بمعالج Core i5 من الجيل الثالث عشر وكرت MX570 المنفصل، مناسب للدراسة والتصميم والمونتاج الخفيف.",
@@ -165,9 +184,10 @@ const PRODUCTS = [
   {
     id: "asus-vivobook-x1504va",
     brand: "ASUS",
+    category: "laptops",
     model: "Vivobook 15 X1504VA (X1504VA-BQ592)",
     price: 560,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/vivo.png",
     description:
       "جهاز عصري وخفيف للأعمال اليومية والدراسة، بمعالج Intel Core 5 120U وتخزين PCIe 4.0 سريع مع إمكانية ترقية الذاكرة.",
@@ -233,9 +253,10 @@ const PRODUCTS = [
   {
     id: "asus-vivobook-f1504va",
     brand: "ASUS",
+    category: "laptops",
     model: "Vivobook 15 F1504VA (F1504VA-SB31)",
     price: 430,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/vivo.png",
     description:
       "لابتوب يومي للدراسة والعمل بمعالج Core i3 من الجيل الثالث عشر وذاكرة 8GB وتخزين 256 مع Windows 11 Home.",
@@ -267,9 +288,10 @@ const PRODUCTS = [
   {
     id: "asus-vivobook-f1504va",
     brand: "ASUS",
+    category: "laptops",
     model: "Vivobook 15 F1504VA (F1504VA-SB31)",
     price: 490,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/vivo.png",
     description:
       "لابتوب يومي للدراسة والعمل بمعالج Core i3 من الجيل الثالث عشر وذاكرة 8GB وتخزين 512GB، مع Windows 11 Home.",
@@ -301,9 +323,10 @@ const PRODUCTS = [
   {
     id: "asus-vivobook-x1502va",
     brand: "ASUS",
+    category: "laptops",
     model: "Vivobook 15 X1502VA (X1502VA-BQ903W)",
     price: 580,
-    currency: "$",
+    currency: "",
     image: "assets/laptops/vivobook.png",
     description:
       "Vivobook خفيف بمعالج Core i5 من فئة H وذاكرة 8GB مناسب للبرمجة وتحليل البيانات وتعدد المهام.",
@@ -336,9 +359,10 @@ const PRODUCTS = [
   {
   id: "lenovo-v15-g5-irl5",
   brand: "Lenovo",
+  category: "laptops",
   model: "V15 G5 IRL5",
   price: 675, 
-  currency: "$",
+  currency: "",
   image: "assets/laptops/lenovoirl5.png", // عدّل مسار الصورة حسب ملفاتك
   description: "حاسوب محمول عملي للأعمال والدراسة بمعالج Intel Core i5-13420H وذاكرة 16GB DDR5 وتصميم أنيق باللون الرمادي",
   specs: {
@@ -368,9 +392,10 @@ const PRODUCTS = [
   {
   id: "lenovo-v15-g5-irl7",
   brand: "Lenovo",
+  category: "laptops",
   model: "V15 G5 IRL7",
   price: 730, // أضف السعر المناسب هنا
-  currency: "$",
+  currency: "",
   image: "assets/laptops/lenovoirl7.png", // عدّل مسار الصورة حسب ملفاتك
   description: "حاسوب محمول عملي للأعمال والدراسة بمعالج Intel Core i7-13620H وذاكرة 16GB DDR5 وتصميم متين باللون الأسود",
   specs: {
@@ -435,9 +460,10 @@ const PRODUCTS = [
   {
   id: "lenovo-loq-15arp10e",
   brand: "Lenovo",
+  category: "laptops",
   model: "LOQ 15ARP10E",
   price: 1035, 
-  currency: "$",
+  currency: "",
   image: "assets/laptops/loq.png", // عدّل مسار الصورة حسب ملفاتك
   description: "حاسوب ألعاب وأداء عالٍ بمعالج AMD Ryzen 7 170 وكرت شاشة RTX 4050 وشاشة 144Hz",
   specs: {
@@ -469,9 +495,11 @@ const PRODUCTS = [
   {
   id: "Asus TUF GAMING F16 FX610JH",
   brand: "Asus",
+  category: "laptops",
   model: "TUF F16 FX610JH-TU123",
-  price: "1430", 
-  currency: "سعر خاص لفترة محدودة",
+  price: "1430",
+  specialOffer: true,
+  currency: "",
   image: "assets/laptops/tuf_f16_tu123.webp", // عدّل مسار الصورة حسب ملفاتك
   description: "حاسوب ألعاب وأداء عالٍ بمعالج Intel Core i7-14650HX وكرت شاشة RTX 5050 وشاشة 16 بوصة بتردد 144Hz، مع ذاكرة DDR5 سريعة وتصميم متين بمعيار عسكري ونظام تبريد متطور لأداء مستقر.",
   specs: {
@@ -500,5 +528,29 @@ const PRODUCTS = [
     extras: "كاميرا 1080P FHD، صوت Dolby Atmos مع تقنية عزل الضوضاء بالذكاء الاصطناعي، متانة بمعيار عسكري MIL-STD-810H، وشاحن بقدرة 150W."
   }
 },
-  
+    {
+  id: "logitech-k120-keyboard-mouse-combo",
+  brand: "Logitech",
+  category: "accessories",
+  model: "K120 Keyboard and Mouse Combo",
+  price: 25,
+  currency: "",
+  connection: "USB Wired Connection",
+  image: "assets/accessories/logitech_k120.jpg",
+  description: "طقم لوحة مفاتيح وفأرة سلكي من Logitech K120، يتميز بتصميم عملي ومريح للاستخدام اليومي، مع لوحة مفاتيح كاملة الحجم ومقاومة لانسكاب السوائل وفأرة بصرية سهلة الاستخدام.",
+  specs: {
+    keyboard: "Logitech K120 Full-Size Wired Keyboard",
+    mouse: "Logitech Wired Optical Mouse",
+    connection: "USB Wired Connection",
+    layout: "Full-Size Layout with Number Pad",
+    keys: "Low-Profile, Quiet Keys",
+    spillResistance: "Spill-Resistant Keyboard Design",
+    mouseResolution: "1000 DPI (check exact bundled mouse model)",
+    compatibility: "Windows, Linux, ChromeOS",
+    cable: "Wired USB Connection",
+    color: "Black",
+    extras: "Plug-and-Play USB connection, adjustable keyboard tilt legs"
+  }
+},
+
 ];

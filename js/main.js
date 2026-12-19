@@ -10,7 +10,7 @@
   --------------------------------------------------------------------- */
   const ALL = "__all__";
   const ALL_LABEL = "جميع الماركات";
-  const DEFAULT_CURRENCY = "ر.س";
+  const DEFAULT_CURRENCY = "ل.س";
 
   /* أيقونات SVG ثابتة (محتوى موثوق من الكود فقط) */
   const ICONS = {
@@ -44,7 +44,34 @@
       label: "الشاشة",
       get: (s) => [s.screenSize, s.refreshRate].filter(Boolean).join(" • "),
     },
+
   ];
+  const ACCESSORY_CARD_SPECS = [
+    { icon: "keyboard", label: "لوحة المفاتيح", get: (s) => s.keyboard },
+    { icon: "gpu", label: "الفأرة", get: (s) => s.mouse },
+    { icon: "plug", label: "الاتصال", get: (s) => s.connection },
+  ];
+
+  const MONITOR_CARD_SPECS = [
+    { icon: "screen", label: "حجم الشاشة", get: (s) => s.screenSize },
+    { icon: "refresh", label: "معدل التحديث", get: (s) => s.refreshRate },
+    { icon: "star", label: "الدقة", get: (s) => s.resolution },
+  ];
+
+  const COMPONENT_CARD_SPECS = [
+    { icon: "cpu", label: "المعالج", get: (s) => s.cpu || s.model },
+    { icon: "gpu", label: "كرت الشاشة", get: (s) => s.gpu },
+    { icon: "ram", label: "الذاكرة", get: (s) => s.ram },
+    { icon: "ssd", label: "التخزين", get: (s) => s.storage },
+  ];
+
+  const CARD_SPECS_BY_CATEGORY = {
+    laptops: CARD_SPECS,
+    accessories: ACCESSORY_CARD_SPECS,
+    monitors: MONITOR_CARD_SPECS,
+    components: COMPONENT_CARD_SPECS,
+  };
+
 
   /* المواصفات الأساسية في صفحة التفاصيل */
   const ESSENTIAL_SPECS = [
@@ -120,11 +147,172 @@
       ],
     },
   ];
+  /* مواصفات الإكسسوارات */
+
+
+const ACCESSORY_ESSENTIAL_SPECS = [
+  { icon: "keyboard", label: "لوحة المفاتيح", key: "keyboard" },
+  { icon: "plug", label: "نوع الاتصال", key: "connection" },
+  { icon: "gpu", label: "الفأرة", key: "mouse" },
+  { icon: "star", label: "اللون", key: "color" },
+];
+
+const ACCESSORY_EXTENDED_GROUPS = [
+  {
+    title: "لوحة المفاتيح",
+    icon: "keyboard",
+    items: [
+      ["نوع لوحة المفاتيح", "keyboard"],
+      ["تصميم المفاتيح", "keys"],
+      ["مقاومة السوائل", "spillResistance"],
+      ["التخطيط", "layout"],
+    ],
+  },
+  {
+    title: "الفأرة",
+    icon: "gpu",
+    items: [
+      ["نوع الفأرة", "mouse"],
+      ["دقة الفأرة", "mouseResolution"],
+    ],
+  },
+  {
+    title: "الاتصال والتوافق",
+    icon: "plug",
+    items: [
+      ["نوع الاتصال", "connection"],
+      ["طول أو نوع الكابل", "cable"],
+      ["التوافق", "compatibility"],
+    ],
+  },
+  {
+    title: "عام",
+    icon: "star",
+    items: [
+      ["اللون", "color"],
+      ["ميزات إضافية", "extras"],
+    ],
+  },
+];
+const MONITOR_EXTENDED_GROUPS = [
+  {
+    title: "الشاشة وجودة الصورة",
+    icon: "screen",
+    items: [
+      ["حجم الشاشة", "screenSize"],
+      ["الدقة", "resolution"],
+      ["نوع اللوحة", "panelType"],
+      ["نسبة العرض", "aspectRatio"],
+      ["سطوع الشاشة", "brightness"],
+      ["تغطية الألوان", "colorGamut"],
+    ],
+  },
+  {
+    title: "الأداء",
+    icon: "refresh",
+    items: [
+      ["معدل التحديث", "refreshRate"],
+      ["زمن الاستجابة", "responseTime"],
+      ["تقنيات المزامنة", "syncTechnology"],
+    ],
+  },
+  {
+    title: "الاتصال والمنافذ",
+    icon: "plug",
+    items: [
+      ["منافذ الاتصال", "ports"],
+      ["HDMI", "hdmi"],
+      ["DisplayPort", "displayPort"],
+      ["USB", "usb"],
+    ],
+  },
+  {
+    title: "التصميم والميزات",
+    icon: "star",
+    items: [
+      ["نوع الحامل", "stand"],
+      ["التثبيت على الحائط", "vesa"],
+      ["السماعات", "speakers"],
+      ["ميزات إضافية", "extras"],
+    ],
+  },
+];
+const COMPONENT_EXTENDED_GROUPS = [
+  {
+    title: "المعالج",
+    icon: "cpu",
+    items: [
+      ["الشركة المصنعة", "manufacturer"],
+      ["الموديل", "model"],
+      ["عدد الأنوية", "cores"],
+      ["عدد الخيوط", "threads"],
+      ["التردد الأساسي", "baseClock"],
+      ["التردد الأقصى", "boostClock"],
+      ["المقبس", "socket"],
+    ],
+  },
+  {
+    title: "كرت الشاشة",
+    icon: "gpu",
+    items: [
+      ["الموديل", "gpu"],
+      ["ذاكرة الفيديو", "vram"],
+      ["نوع الذاكرة", "vramType"],
+      ["واجهة الاتصال", "interface"],
+    ],
+  },
+  {
+    title: "اللوحة الأم",
+    icon: "ram",
+    items: [
+      ["الشركة والموديل", "motherboard"],
+      ["الشريحة", "chipset"],
+      ["المقبس", "socket"],
+      ["حجم اللوحة", "formFactor"],
+    ],
+  },
+  {
+    title: "الذاكرة والتخزين",
+    icon: "ssd",
+    items: [
+      ["نوع الذاكرة", "ramType"],
+      ["السعة", "ram"],
+      ["نوع التخزين", "storageType"],
+      ["سعة التخزين", "storage"],
+      ["واجهة التخزين", "storageInterface"],
+    ],
+  },
+  {
+    title: "الطاقة والتبريد",
+    icon: "fan",
+    items: [
+      ["مزود الطاقة", "powerSupply"],
+      ["استهلاك الطاقة", "powerConsumption"],
+      ["نظام التبريد", "cooling"],
+    ],
+  },
+  {
+    title: "عام",
+    icon: "star",
+    items: [
+      ["اللون", "color"],
+      ["الضمان", "warranty"],
+      ["ميزات إضافية", "extras"],
+    ],
+  },
+];
+const EXTENDED_GROUPS_BY_CATEGORY = {
+  laptops: EXTENDED_GROUPS,
+  accessories: ACCESSORY_EXTENDED_GROUPS,
+  monitors: MONITOR_EXTENDED_GROUPS,
+  components: COMPONENT_EXTENDED_GROUPS,
+};
 
   /* ---------------------------------------------------------------------
      2) الحالة والعناصر
   --------------------------------------------------------------------- */
   const state = {
+    category: "all",
     brand: ALL,
     query: "",
     selectedId: null,
@@ -136,6 +324,7 @@
 
   const $ = (id) => document.getElementById(id);
   const el = {
+    categoryFilters: document.querySelector(".category-filters"),
     count: $("productCount"),
     countLabel: $("productCountLabel"),
     search: $("searchInput"),
@@ -211,8 +400,22 @@
       .trim();
   }
 
+  const USD_TO_SYP_RATE = 147;
+
   const hasPrice = (n) => n !== null && n !== undefined && n !== "";
-  const formatPrice = (n) => (hasPrice(n) ? Number(n).toLocaleString("en-US") : "عند الطلب");
+
+  function formatPrice(n) {
+    if (!hasPrice(n)) return "عند الطلب";
+
+    const numericPrice = Number(n);
+
+    if (!Number.isFinite(numericPrice)) return n;
+
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "SYP",
+    }).format(numericPrice * USD_TO_SYP_RATE);
+  }
 
   /** صياغة عدّاد الأجهزة بالعربية الصحيحة */
   function countLabel(n) {
@@ -279,43 +482,73 @@
   function getFiltered() {
     const q = normalize(state.query);
     const tokens = q ? q.split(/\s+/) : [];
+
     return PRODUCTS.filter((p) => {
-      if (state.brand !== ALL && p.brand !== state.brand) return false;
-      if (!tokens.length) return true;
-      const s = p.specs || {};
-      const haystack = normalize(
-        [p.brand, p.model, p.description, s.cpu, s.gpu, s.ram, s.storage, s.screenSize, s.os].join(" ")
-      );
-      return tokens.every((t) => haystack.includes(t));
+        // المنتجات القديمة بدون category تعتبر لابتوبات
+        const category = p.category || "laptops";
+
+        if (state.category !== "all" && category !== state.category)
+            return false;
+
+        if (state.brand !== ALL && p.brand !== state.brand)
+            return false;
+
+        if (!tokens.length) return true;
+
+        const s = p.specs || {};
+        const haystack = normalize(
+            [p.brand, p.model, p.description, s.cpu, s.gpu,
+             s.ram, s.storage, s.screenSize, s.os].join(" ")
+        );
+
+        return tokens.every((t) => haystack.includes(t));
     });
   }
 
-  const isFiltering = () => state.brand !== ALL || state.query.trim() !== "";
+  const isFiltering = () =>
+  state.category !== "all" ||
+  state.brand !== ALL ||
+  state.query.trim() !== "";
 
   /* ---------------------------------------------------------------------
      5) رسم الكتالوج
   --------------------------------------------------------------------- */
   function renderBrandFilters() {
-    const brands = [...new Set(PRODUCTS.map((p) => p.brand))];
-    const counts = PRODUCTS.reduce((m, p) => ((m[p.brand] = (m[p.brand] || 0) + 1), m), {});
-    const make = (value, label, count) =>
-      h(
-        "button",
-        {
-          class: "chip",
-          type: "button",
-          role: "tab",
-          "aria-selected": String(state.brand === value),
-          dataset: { brand: value },
-        },
-        [h("span", {}, value === ALL ? label : ltr(label)), h("span", { class: "chip-count" },)]
+    const categoryProducts = PRODUCTS.filter((p) => {
+      const productCategory = p.category || "laptops";
+
+      return (
+        state.category === "all" ||
+        productCategory === state.category
       );
+    });
+
+    const brands = [
+      ...new Set(categoryProducts.map((p) => p.brand))
+    ];
+
+    const counts = categoryProducts.reduce((m, p) => {
+      m[p.brand] = (m[p.brand] || 0) + 1;
+      return m;
+    }, {});
+
+    const make = (value, label, count) =>
+      h("button", {
+        class: "chip",
+        type: "button",
+        role: "tab",
+        "aria-selected": String(state.brand === value),
+        dataset: { brand: value },
+      }, [
+        h("span", {}, value === ALL ? label : ltr(label)),
+        h("span", { class: "chip-count" }, count)
+      ]);
 
     el.brandFilters.replaceChildren(
-      make(ALL, ALL_LABEL, PRODUCTS.length),
-      ...brands.map((b) => make(b, b, counts[b]))
+      make(ALL, ALL_LABEL, categoryProducts.length),
+      ...brands.map((brand) => make(brand, brand, counts[brand]))
     );
-  }
+}
 
   function updateBrandSelection() {
     el.brandFilters.querySelectorAll(".chip").forEach((chip) => {
@@ -323,21 +556,31 @@
     });
   }
 
+
   function buildCard(p, index) {
     const specs = p.specs || {};
+    const category = p.category || "laptops";
+    const cardSpecs = CARD_SPECS_BY_CATEGORY[category] || CARD_SPECS;
+
     const list = h("ul", { class: "mini-specs" });
-    CARD_SPECS.forEach((row) => {
+
+    cardSpecs.forEach((row) => {
       const val = row.get(specs);
       if (!hasValue(val)) return;
+
       list.append(
         h("li", {}, [
           icon(row.icon),
-          h("span", {}, [h("span", { class: "k" }, row.label), h("span", { class: "v" }, specValue(val))]),
+          h("span", {}, [
+            h("span", { class: "k" }, row.label),
+            h("span", { class: "v" }, specValue(val)),
+          ]),
         ])
       );
     });
 
     const inStock = p.inStock !== false;
+
     const card = h(
       "button",
       {
@@ -350,11 +593,31 @@
       [
         h("div", { class: "card-media" }, [
           productImage(p.image || p.images?.[0], p.brand, `${p.brand} ${p.model}`),
-          h("span", { class: `badge ${inStock ? "badge-ok" : "badge-out"}` }, inStock ? "متوفر" : "غير متوفر حاليًا"),
+
+          h("span", { class: `badge ${inStock ? "badge-ok" : "badge-out"}` },
+            inStock ? "متوفر" : "غير متوفر حاليًا"
+          ),
+
+          ...(p.specialOffer
+            ? [
+                h("span", { class: "special-offer-badge" },
+                  "سعر خاص لفترة محدودة"
+                ),
+              ]
+            : []),
+
           h("span", { class: "card-brand-tag" }, ltr(p.brand)),
-          ...(p.used === true ? [h("span", { class: "badge badge-used" }, "مستعمل")] : []),
+
+          ...(p.used === true
+            ? [h("span", { class: "badge badge-used" }, "مستعمل")]
+            : []),
         ]),
-        h("div", { class: "card-body" }, [h("h3", { class: "card-title" }, ltr(p.model, "bdi")), list]),
+
+        h("div", { class: "card-body" }, [
+          h("h3", { class: "card-title" }, ltr(p.model, "bdi")),
+          list,
+        ]),
+
         h("div", { class: "card-footer" }, [
           h("div", { class: "price" }, [
             h("span", { class: "price-value" }, formatPrice(getPriceForCard(p))),
@@ -364,8 +627,10 @@
         ]),
       ]
     );
+
     return card;
   }
+
 
   const getPriceForCard = (p) => p.price ?? p.variants?.[0]?.price ?? null;
 
@@ -399,9 +664,17 @@
   }
 
   function resetFilters(silent = false) {
+    state.category = "all";
     state.brand = ALL;
     state.query = "";
     el.search.value = "";
+    el.categoryFilters?.querySelectorAll("[data-category]").forEach((btn) => {
+    const active = btn.dataset.category === "all";
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+    renderBrandFilters();
     updateBrandSelection();
     renderCatalog();
     if (!silent) toast("تم مسح الفلاتر");
@@ -412,6 +685,13 @@
   --------------------------------------------------------------------- */
   function buildDetails(p) {
     const { price, specs } = getEffective(p);
+
+    const category = p.category || "laptops";
+
+    const extendedGroups =
+      EXTENDED_GROUPS_BY_CATEGORY[category] ||
+      EXTENDED_GROUPS_BY_CATEGORY.laptops;
+
     const inStock = p.inStock !== false;
     const gallery = (p.images?.length ? p.images : [p.image]).filter(Boolean);
     const currentImg = gallery[state.galleryIndex] || gallery[0];
@@ -457,7 +737,9 @@
         ]),
         h("span", { class: `status ${inStock ? "status-ok" : "status-out"}` }, inStock ? "متوفر في الصالة" : "غير متوفر حاليًا"),
       ]),
-      h("p", { class: "gift-promo", role: "note" }, "عند شراء أي لابتوب ستحصل على مجموعة من الهدايا القيمة 🎁"),
+      ...(category === "laptops"
+    ? [h("p", { class: "gift-promo", role: "note" }, "عند شراء أي لابتوب ستحصل على مجموعة من الهدايا القيمة 🎁")]
+    : []),
     ]);
 
     if (p.variants?.length > 1) {
@@ -499,7 +781,7 @@
     });
 
     /* --- المواصفات الموسعة (فقط ما له قيمة) --- */
-    const groups = EXTENDED_GROUPS.map((g) => {
+    const groups = extendedGroups.map((g) => {
       const rows = g.items.filter(([, key]) => hasValue(specs[key]));
       if (!rows.length) return null;
       return h("section", { class: "spec-group" }, [
@@ -615,6 +897,31 @@
      8) الأحداث
   --------------------------------------------------------------------- */
   function bindEvents() {
+    el.categoryFilters?.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-category]");
+    if (!button) return;
+
+    state.category = button.dataset.category;
+    state.brand = ALL;
+    console.log("Selected category:", state.category);
+
+    console.log(
+      "Products by category:",
+      PRODUCTS.map(p => ({
+        brand: p.brand,
+        category: p.category || "laptops"
+      }))
+    );
+
+    el.categoryFilters.querySelectorAll("[data-category]").forEach((btn) => {
+        const active = btn === button;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+
+    renderBrandFilters();
+    renderCatalog();
+   });
     el.brandFilters.addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
