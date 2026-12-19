@@ -17,7 +17,7 @@ const PRODUCTS = [
     id: "hp-victus-15-fa2020nx",
     brand: "HP",
     model: "Victus 15-fa2020nx",
-    price: 1220,
+    price: 1280,
     currency: "$",
     image: "assets/laptops/victus.png",
     description:'وحش أداء حقيقي مصمم للمحترفين وعشاق الألعاب الثقيلة؛ يتألق بمعالج Core i7-13620H القوي، وكرت الشاشة الأحدث NVIDIA RTX 5050 بسعة 8GB ',
