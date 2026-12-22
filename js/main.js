@@ -401,7 +401,7 @@ const EXTENDED_GROUPS_BY_CATEGORY = {
   }
 
   //the exchange rate from USD to SYP (Syrian Pound)
-  const USD_TO_SYP_RATE = 148;
+  const USD_TO_SYP_RATE = 155;
 
   const hasPrice = (n) => n !== null && n !== undefined && n !== "";
 
