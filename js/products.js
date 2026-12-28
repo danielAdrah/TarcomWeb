@@ -71,7 +71,7 @@ const PRODUCTS = [
     brand: "ASUS",
     category: "laptops",
     model: "TUF Gaming F16 (FX607V)",
-    price: 1025,
+    price: 1015,
     currency: "",
     image: "assets/laptops/f16.png",
     description:
@@ -110,7 +110,7 @@ const PRODUCTS = [
     brand: "HP",
     category: "laptops",
     model: "Victus 15-fa2013dx",
-    price: 875,
+    price: 850,
     currency: "",
     image: "assets/laptops/victus2.png",
     description:
